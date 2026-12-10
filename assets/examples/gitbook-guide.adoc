@@ -1,0 +1,65 @@
+= The Maintainer Handbook
+Documentation Working Group
+:revnumber: 1.0
+:revdate: 2026-12-09
+:doctype: book
+:toc:
+:toc-title: On this page
+:toclevels: 2
+:sectanchors:
+ifdef::env-github[]
+:icons!:
+:note-caption: :information_source: Note
+:tip-caption: :bulb: Tip
+:important-caption: :exclamation: Important
+:warning-caption: :warning: Warning
+:caution-caption: :fire: Caution
+endif::[]
+ifndef::env-github[]
+:icons: font
+:toc: left
+endif::[]
+
+Use this handbook to build and review changes to the maintainer guides.
+
+[#getting-started]
+== Getting started
+
+Install Ruby and Bundler.
+From the project root, install the gems in the Gemfile.
+
+[source,sh]
+----
+bundle install
+----
+
+TIP: After the gems are installed, you can build HTML previews without a network connection.
+
+[#preview-changes]
+== Preview changes
+
+=== Build the page
+
+From the project root, convert the guide to HTML.
+
+[source,sh]
+----
+bundle exec asciidoctor -o guide.html guide.adoc
+----
+
+Replace `guide.adoc` with the path to the guide you edited.
+Open `guide.html` in a browser.
+
+=== Review the page
+
+. Follow the links you changed.
+. Check that code samples and callouts appear in the right sections.
+. Open a pull request with the AsciiDoc changes.
+
+NOTE: GitHub renders the AsciiDoc source in the repository.
+
+[#troubleshooting]
+== Troubleshooting
+
+Bundler cannot find the Gemfile:: Run the command from the project root.
+Asciidoctor is missing:: Install the project gems again. See <<getting-started>>.

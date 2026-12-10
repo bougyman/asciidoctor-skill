@@ -1,0 +1,90 @@
+= asciidoc-skill
+:revdate: 2026-12-09
+ifdef::env-github[]
+:icons!:
+:note-caption: :information_source: Note
+:important-caption: :exclamation: Important
+endif::[]
+ifndef::env-github[]
+:icons: font
+endif::[]
+
+Agent skill for writing, converting, and publishing AsciiDoc documents. Compatible with Hermes, Claude Code, Cursor, and Gemini CLI.
+
+== What's Included
+
+* link:SKILL.md[SKILL.md] contains conversion commands and AsciiDoc syntax examples
+* link:Gemfile[Gemfile] lists the Ruby gems for Asciidoctor, Asciidoctor PDF, and Asciidoctor reveal.js
+
+== Examples
+
+* link:assets/examples/presentation.adoc[Reveal.js presentation]
+* link:assets/examples/adr.adoc[Architecture decision record]
+* link:assets/examples/gitbook-guide.adoc[GitBook-style handbook]
+
+== Installation
+
+=== Conversion tools
+
+Install Ruby and Bundler. Run these commands from the directory that contains the skill's `Gemfile`.
+
+[source,sh]
+----
+export BUNDLE_GEMFILE="$PWD/Gemfile"
+bundle install
+----
+
+IMPORTANT: Keep the Gemfile in the skill checkout or copy it with the skill. Set `BUNDLE_GEMFILE` to its absolute path in each shell that runs conversions.
+
+For DOCX output, install Pandoc from your package manager or the https://github.com/jgm/pandoc/releases[Pandoc releases page].
+
+NOTE: For optional Google Docs publishing, configure `google-workspace-mcp` to upload the DOCX file.
+
+=== Hermes Agent
+
+[source,sh]
+----
+mkdir -p ~/.hermes/skills/productivity/asciidoc/
+cp SKILL.md ~/.hermes/skills/productivity/asciidoc/
+----
+
+=== Claude Code
+
+Copy `SKILL.md` into your project as a Claude memory file:
+
+[source,sh]
+----
+cp SKILL.md .claude/asciidoc.md
+----
+
+=== Cursor
+
+Add to your project's cursor rules:
+
+[source,sh]
+----
+cp SKILL.md .cursor/rules/asciidoc.md
+----
+
+=== Gemini CLI
+
+[source,sh]
+----
+cp SKILL.md .gemini/asciidoc.md
+----
+
+== Toolchain
+
+[cols="1,2",options="header"]
+|===
+| Tool | Purpose
+| Ruby Asciidoctor | AsciiDoc → HTML, DocBook 5
+| Asciidoctor PDF | AsciiDoc → PDF
+| Asciidoctor reveal.js | AsciiDoc → HTML slides
+| Pandoc | DocBook 5 → DOCX or PDF (with XeLaTeX for PDF)
+| google-workspace-mcp | Upload DOCX to Google Docs
+|===
+
+== License
+
+MIT

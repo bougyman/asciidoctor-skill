@@ -1,0 +1,43 @@
+= ADR 0001: Use AsciiDoc for Maintainer Guides
+Documentation Working Group
+:revdate: 2026-12-09
+:adr-status: Accepted
+:decision-date: 2026-12-09
+ifdef::env-github[]
+:icons!:
+:note-caption: :information_source: Note
+:tip-caption: :bulb: Tip
+:important-caption: :exclamation: Important
+:warning-caption: :warning: Warning
+:caution-caption: :fire: Caution
+endif::[]
+ifndef::env-github[]
+:icons: font
+endif::[]
+
+[horizontal]
+Status:: {adr-status}
+Decision date:: {decision-date}
+
+== Context
+
+Maintainers edit guides in Git and review them on GitHub.
+The release team also needs a PDF copy of each guide.
+
+== Decision
+
+Write new maintainer guides in AsciiDoc.
+Use Ruby Asciidoctor for HTML previews and Asciidoctor PDF for release copies.
+
+IMPORTANT: Keep the AsciiDoc source in Git. Generate the PDF during the release.
+
+== Alternatives considered
+
+Markdown:: Contributors already know it. The team would need to choose and maintain a separate PDF workflow.
+Word documents:: Authors can export directly to PDF. GitHub reviewers cannot review line-by-line changes to the source.
+
+== Consequences
+
+Reviews and releases use the same source.
+Contributors who build local previews need Ruby and Bundler.
+Existing guides can migrate as maintainers update them.

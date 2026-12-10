@@ -1,0 +1,51 @@
+= Preview Documentation Locally
+Documentation Working Group
+:revnumber: 1.0
+:revdate: 2026-12-09
+:revealjsdir: https://cdn.jsdelivr.net/npm/reveal.js@6.0.2
+:revealjs_theme: white
+ifdef::env-github[]
+:icons!:
+:note-caption: :information_source: Note
+:tip-caption: :bulb: Tip
+:important-caption: :exclamation: Important
+:warning-caption: :warning: Warning
+:caution-caption: :fire: Caution
+endif::[]
+ifndef::env-github[]
+:icons: font
+endif::[]
+
+ifdef::backend-revealjs[]
+Version {revnumber} · {revdate}
+endif::[]
+
+== Why preview locally?
+
+* Catch broken links before review.
+* Check callouts and code samples in the rendered page.
+* Give reviewers a page they can open in a browser.
+
+== Build one page
+
+[source,sh]
+----
+bundle exec asciidoctor -o guide.html guide.adoc
+----
+
+TIP: Build one page first so you can fix errors before you build the whole guide.
+
+ifdef::backend-revealjs[]
+[.notes]
+--
+Open the generated page and click a link in the table of contents.
+--
+endif::[]
+
+== Before opening a pull request
+
+. Open the generated HTML file.
+. Follow the links you changed.
+. Commit the AsciiDoc source.
+
+NOTE: The HTML file is a local preview.
