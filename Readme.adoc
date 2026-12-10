@@ -24,54 +24,55 @@ Agent skill for writing, converting, and publishing AsciiDoc documents. Compatib
 
 == Installation
 
-=== Conversion tools
+=== Clone the repository
 
-Install Ruby and Bundler. Run these commands from the directory that contains the skill's `Gemfile`.
+We recommend keeping agent skill checkouts under `~/.ai` so you can find and update them in one place.
+You can clone this repository anywhere. If you use another location, set `checkout` to its absolute path.
 
 [source,sh]
 ----
-export BUNDLE_GEMFILE="$PWD/Gemfile"
+checkout="$HOME/.ai/asciidoctor-skill"
+mkdir -p "$(dirname "$checkout")"
+git clone https://github.com/bougyman/asciidoctor-skill.git "$checkout"
+----
+
+=== Link the checkout
+
+Set `skill_dir` to the directory for your agent. This example uses Claude Code.
+
+[cols="1,2",options="header"]
+|===
+| Agent | User skill directory
+| https://hermesagent.com/docs/user-guide/features/skills[Hermes Agent] | `$HOME/.hermes/skills/productivity`
+| https://code.claude.com/docs/en/skills[Claude Code] | `$HOME/.claude/skills`
+| https://cursor.com/docs/skills[Cursor] | `$HOME/.cursor/skills`
+| https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md[Gemini CLI] | `$HOME/.gemini/skills`
+|===
+
+[source,sh]
+----
+skill_dir="$HOME/.claude/skills"
+mkdir -p "$skill_dir"
+ln -s "$checkout" "$skill_dir/asciidoc"
+----
+
+The symlink gives your agent access to `SKILL.md`, `Gemfile`, and the examples from the same checkout.
+
+=== Conversion tools
+
+Install Ruby and Bundler.
+
+[source,sh]
+----
+export BUNDLE_GEMFILE="$checkout/Gemfile"
 bundle install
 ----
 
-IMPORTANT: Keep the Gemfile in the skill checkout or copy it with the skill. Set `BUNDLE_GEMFILE` to its absolute path in each shell that runs conversions.
+IMPORTANT: Set `BUNDLE_GEMFILE` to the absolute path of the checkout's `Gemfile` in each shell that runs conversions.
 
 For DOCX output, install Pandoc from your package manager or the https://github.com/jgm/pandoc/releases[Pandoc releases page].
 
 NOTE: For optional Google Docs publishing, configure `google-workspace-mcp` to upload the DOCX file.
-
-=== Hermes Agent
-
-[source,sh]
-----
-mkdir -p ~/.hermes/skills/productivity/asciidoc/
-cp SKILL.md ~/.hermes/skills/productivity/asciidoc/
-----
-
-=== Claude Code
-
-Copy `SKILL.md` into your project as a Claude memory file:
-
-[source,sh]
-----
-cp SKILL.md .claude/asciidoc.md
-----
-
-=== Cursor
-
-Add to your project's cursor rules:
-
-[source,sh]
-----
-cp SKILL.md .cursor/rules/asciidoc.md
-----
-
-=== Gemini CLI
-
-[source,sh]
-----
-cp SKILL.md .gemini/asciidoc.md
-----
 
 == Toolchain
 

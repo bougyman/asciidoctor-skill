@@ -519,14 +519,8 @@ Complex AsciiDoc tables (merged cells, nested tables) may lose fidelity in the D
 
 ## Agent Compatibility
 
-This skill works with any AI coding assistant that reads markdown context files:
-
-| Agent | How to Use |
-|-------|-----------|
-| **Hermes Agent** | Install to `~/.hermes/skills/productivity/asciidoc/SKILL.md` |
-| **Claude Code** | Copy to `.claude/asciidoc.md` in your project |
-| **Cursor** | Copy to `.cursor/rules/asciidoc.md` in your project |
-| **Gemini CLI** | Copy to `.gemini/asciidoc.md` in your project |
+Clone this repository and symlink the checkout into your agent's skill directory.
+See the [installation guide](Readme.adoc#_installation) for commands and agent directories.
 
 The MCP config format differs by agent — check your agent's docs for MCP server configuration.
 
