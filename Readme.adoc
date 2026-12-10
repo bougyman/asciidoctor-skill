@@ -1,4 +1,4 @@
-= asciidoc-skill
+= asciidoc(tor) skill
 :revdate: 2026-12-09
 ifdef::env-github[]
 :icons!:
