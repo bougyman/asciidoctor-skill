@@ -327,14 +327,14 @@ endif::[]
 ### Admonitions
 
 ```asciidoc
-// Simple (no icon)
+// Single-paragraph admonitions
 NOTE: Just a note.
 TIP: Pro tip here.
 WARNING: Be careful!
 IMPORTANT: Don't skip this.
 CAUTION: Risk of data loss.
 
-// Block admonitions (with icon support when :icons: font)
+// Block admonitions
 [NOTE]
 ====
 A longer note that spans multiple paragraphs.
@@ -347,6 +347,24 @@ A helpful tip with more detail.
 ```
 
 **Best practice:** Use block admonitions for multi-line content. Use inline admonitions for single-line callouts. Always use `WARNING` or `CAUTION` for things that could cause data loss or security issues.
+
+#### GitHub admonition icons
+
+For `.adoc` files with admonitions that readers view on GitHub, add this block to the document header. Replace any standalone `:icons: font` setting with the block. GitHub turns the caption shortcodes into emoji. Local Asciidoctor CLI builds use font icons. The settings apply to both single-paragraph and block admonitions. [Asciidoctor admonition documentation](https://docs.asciidoctor.org/asciidoc/latest/blocks/admonitions/)
+
+```asciidoc
+ifdef::env-github[]
+:icons!:
+:note-caption: :information_source: Note
+:tip-caption: :bulb: Tip
+:important-caption: :exclamation: Important
+:warning-caption: :warning: Warning
+:caution-caption: :fire: Caution
+endif::[]
+ifndef::env-github[]
+:icons: font
+endif::[]
+```
 
 ### Images
 
@@ -410,7 +428,7 @@ It will not appear in any output format.
 - [Architecture decision record](assets/examples/adr.adoc) with status, decision date, alternatives, and consequences
 - [GitBook-style handbook](assets/examples/gitbook-guide.adoc) with a sidebar table of contents in standalone HTML and links between sections
 
-These examples use standard admonitions. The `env-github` block adds emoji to the captions on GitHub. Other environments use font icons.
+These examples use the [GitHub admonition icon settings](#github-admonition-icons).
 
 When you revise a document, set `revdate` in its header to the date you complete that revision. Keep the ADR decision date separate from the document revision date. [Revision information](https://docs.asciidoctor.org/asciidoc/latest/document/revision-information/)
 
