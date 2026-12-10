@@ -7,7 +7,6 @@ license: MIT
 platforms: [linux, macos]
 metadata:
   tags: [asciidoc, asciidoctor, documentation, docx, pdf, publishing]
-  compatible_agents: [hermes, claude-code, cursor, gemini-cli]
 ---
 
 # AsciiDoc
